@@ -1,0 +1,248 @@
+/* ========== Paleta (edítala aquí) ========== */
+:root {
+  --rosa-claro: #fce4ec;
+  --rosa: #f8bbd0;
+  --acento: #e91e63;
+  --marfil: #fffaf8;
+  --carbon: #3a3235;
+  --carbon-suave: #6b5f63;
+  --serif: "Cormorant Garamond", Georgia, serif;
+  --sans: "Quicksand", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  font-size: 1.05rem;
+  line-height: 1.85;
+  color: var(--carbon);
+  background: radial-gradient(ellipse at 50% 0%, var(--rosa-claro) 0%, var(--marfil) 60%) fixed, var(--marfil);
+}
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ========== Inicio ========== */
+.hero {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+}
+
+.bow { width: 84px; margin-bottom: 1.5rem; animation: aparecer 1.6s ease both; }
+.bow path { fill: var(--rosa); stroke: var(--carbon); stroke-width: 1.2; stroke-linejoin: round; }
+.bow .tail { fill: none; stroke-linecap: round; }
+.bow circle { fill: var(--acento); fill-opacity: .7; stroke: var(--carbon); stroke-width: 1.2; }
+
+.hero h1 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(3rem, 11vw, 6rem);
+  line-height: 1.05;
+  letter-spacing: .01em;
+  animation: aparecer 1.8s .3s ease both;
+}
+
+.hero-sub {
+  max-width: 28rem;
+  margin-top: 1.25rem;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 4vw, 1.6rem);
+  line-height: 1.5;
+  color: var(--carbon-suave);
+  animation: aparecer 1.8s .8s ease both;
+}
+
+.hero-hint {
+  margin-top: 3rem;
+  font-size: .95rem;
+  color: var(--carbon-suave);
+  text-decoration: none;
+  border-bottom: 1px solid var(--rosa);
+  padding-bottom: 2px;
+  animation: aparecer 1.8s 1.4s ease both;
+}
+.hero-hint:hover { border-color: var(--acento); }
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ========== Historia: hilo rosa a la izquierda ========== */
+.hero, .foot { position: relative; z-index: 1; }
+
+.thread {
+  z-index: 1;
+  position: relative;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 3rem 2.5rem;
+  border-left: 1px solid var(--rosa);
+  margin-left: max(1.25rem, calc(50% - 20rem));
+}
+
+.story { position: relative; padding-bottom: 5rem; }
+.story::before { /* nudo del hilo en cada recuerdo */
+  content: "";
+  position: absolute;
+  left: calc(-2.5rem - 5px);
+  top: .55rem;
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  background: var(--acento);
+  opacity: .65;
+}
+
+.date {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.25rem;
+  color: var(--acento);
+  margin-bottom: .25rem;
+}
+
+.story h2 {
+  font-family: var(--serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 6vw, 2.8rem);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.story p + p { margin-top: 1.1rem; }
+.story p { max-width: 36rem; }
+
+.quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.7rem, 5vw, 2.2rem);
+  line-height: 1.3;
+  padding: .5rem 0 .5rem 1.25rem;
+  border-left: 3px solid var(--rosa);
+  margin: 1.6rem 0 !important;
+}
+
+.final { padding-bottom: 2rem; }
+.signature {
+  margin-top: 2.5rem !important;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.5rem;
+  line-height: 1.4;
+  color: var(--carbon);
+}
+
+.foot {
+  text-align: center;
+  padding: 3rem 1rem 7rem;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--carbon-suave);
+}
+
+/* ========== Aparición suave al hacer scroll ========== */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 1.1s ease, transform 1.1s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+
+/* ========== Reproductor ========== */
+.player {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .45rem .9rem .45rem .45rem;
+  background: rgba(255, 250, 248, .92);
+  border: 1px solid var(--rosa);
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 4px 18px rgba(58, 50, 53, .12);
+  z-index: 10;
+}
+
+.play {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border: 0; border-radius: 50%;
+  background: var(--acento);
+  cursor: pointer;
+  transition: background .2s;
+}
+.play:hover { background: #c2185b; }
+.play svg { width: 18px; height: 18px; fill: #fff; }
+.play svg[hidden] { display: none; }
+
+.vol input { width: 90px; accent-color: var(--acento); cursor: pointer; }
+
+button:focus-visible, input:focus-visible, a:focus-visible {
+  outline: 2px solid var(--acento);
+  outline-offset: 3px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%; bottom: 5rem;
+  transform: translateX(-50%);
+  max-width: calc(100% - 2rem);
+  padding: .7rem 1.2rem;
+  font-size: .92rem;
+  text-align: center;
+  background: var(--carbon);
+  color: var(--marfil);
+  border-radius: 999px;
+  z-index: 11;
+  animation: aparecer .6s ease both;
+}
+.toast[hidden] { display: none; }
+
+/* ========== Móvil ========== */
+@media (max-width: 520px) {
+  body { font-size: 1rem; }
+  .thread { padding-left: 1.5rem; padding-right: 1.1rem; margin-left: 1rem; }
+  .story::before { left: calc(-1.5rem - 5px); }
+  .vol input { width: 70px; }
+}
+
+/* ========== Respetar "reducir movimiento" ========== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .reveal { opacity: 1; transform: none; }
+}
+
+/* ========== Flores de fondo (suaves, fijas detrás del contenido) ========== */
+.flores { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.f {
+  position: absolute;
+  opacity: .24;               /* sube o baja este valor para que se noten más o menos */
+  transform: rotate(var(--r, 0deg));
+  animation: mecer 11s ease-in-out infinite alternate;
+}
+.f1 { --r: -15deg; width: 180px; height: 180px; top: -40px;  left: -40px; }
+.f2 { --r: 12deg;  width: 70px;  height: 140px; top: 9%;     right: 5%;  animation-delay: -3s; }
+.f3 { --r: 20deg;  width: 200px; height: 200px; bottom: 10%; right: -50px; animation-delay: -6s; }
+.f4 { --r: -8deg;  width: 80px;  height: 160px; bottom: -14px; left: 5%; animation-delay: -2s; }
+.f5 { --r: 8deg;   width: 130px; height: 130px; top: 48%;    left: -50px; animation-delay: -8s; }
+.f6 { --r: 6deg;   width: 60px;  height: 120px; bottom: 3%;  right: 24%; animation-delay: -5s; }
+
+@keyframes mecer {
+  from { transform: rotate(calc(var(--r) - 2.5deg)); }
+  to   { transform: rotate(calc(var(--r) + 2.5deg)); }
+}
+
+@media (max-width: 520px) {
+  .f { opacity: .2; }
+  .f1 { width: 130px; height: 130px; }
+  .f3 { width: 140px; height: 140px; }
+  .f5, .f6 { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .f { transform: rotate(var(--r)); } }
